@@ -1,0 +1,23 @@
+plugins {
+	id "application";
+}
+
+def defaultMainClassName = "bridge.BridgeService";
+
+application {
+	mainClass = project.hasProperty("mainClass") ? project.getProperty("mainClass") : defaultMainClassName;
+}
+
+repositories {
+	mavenCentral();
+}
+
+dependencies {
+	implementation project(":common");
+
+	implementation group: "com.launchdarkly", name: "okhttp-eventsource", version: "2.7.1";
+	implementation group: "org.apache.activemq", name: "activemq-client", version: "5.18.1";
+	implementation group: "org.slf4j", name: "slf4j-api", version: "2.0.7";
+	implementation group: "ch.qos.logback", name: "logback-classic", version: "1.4.6";
+}
+

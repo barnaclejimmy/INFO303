@@ -1,0 +1,80 @@
+"""
+Define queries as AccountQuery and mutations as AccountMutation
+"""
+schema {
+	query: AccountQuery
+	mutation: AccountMutation
+}
+
+
+"""
+An existing account
+"""
+type Account {
+	"""
+	Unique account identifier
+	"""
+	id: String!
+	email: String!
+	username: String!
+	firstName: String!
+	lastName: String!
+	group: String!
+}
+
+
+"""
+A new account to be added
+"""
+input NewAccount {
+	"""
+	Unique account identifier
+	"""
+	id: String!
+	email: String!
+	username: String!
+	firstName: String!
+	lastName: String!
+	group: String!
+}
+
+
+"""
+Operations for querying the accounts
+"""
+type AccountQuery {
+
+	"""
+	Get all accounts
+	"""
+	allAccounts: [Account]
+
+	"""
+	Get account matching the given ID
+	"""
+	account(id: String!): Account
+
+}
+
+
+"""
+Operations for updating the accounts
+"""
+type AccountMutation {
+
+	"""
+	Create a new account
+	"""
+	addAccount(account: NewAccount!): Account
+
+	"""
+	Change group of account matching the given ID
+	"""
+	changeGroup(id: String!, group: String!): Account
+
+	"""
+	Delete account matching the given ID
+	"""
+	deleteAccount(id: String!): Account
+
+}

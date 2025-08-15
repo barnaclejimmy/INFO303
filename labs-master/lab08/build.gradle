@@ -1,0 +1,150 @@
+plugins {
+	id 'application'
+}
+
+def defaultMainClassName = "router.StartRouter"
+
+application {
+	mainClass = project.hasProperty("mainClass") ? project.getProperty("mainClass") : defaultMainClassName;
+}
+
+repositories {
+	mavenCentral()
+}
+
+configurations {
+	// using the slf4j to unify the logging, so prevent commons-logging from being used
+	all*.exclude module:'commons-logging'
+}
+
+dependencies {
+	def camelVer = '3.20.3'
+	def activeMqVer = '5.18.1'
+	def slf4jVer = '2.0.7'
+	def logbackVer = '1.4.6'
+
+	// Camel core (meta-package that includes most of the useful stuff)
+	implementation group: 'org.apache.camel', name: 'camel-core', version: camelVer
+
+	// Camel componet DSL for configuring components
+	implementation group: 'org.apache.camel', name: 'camel-componentdsl', version: camelVer
+
+	// Camel JMS support
+	implementation group: 'org.apache.camel', name: 'camel-jms', version: camelVer
+	implementation group: 'org.apache.camel', name: 'camel-activemq', version: camelVer
+
+	// Camel JSON support (via GSON)
+	implementation group: 'org.apache.camel', name: 'camel-gson', version: camelVer
+
+	// Camel Jetty support
+	implementation group: 'org.apache.camel', name: 'camel-jetty', version: camelVer
+
+	// Camel HTTP client support (for REST services)
+	implementation group: 'org.apache.camel', name: 'camel-http', version: camelVer
+
+	// Camel JsonPath
+	implementation group: 'org.apache.camel', name: 'camel-jsonpath', version: camelVer
+
+	// logging
+	implementation group: 'ch.qos.logback', name: 'logback-classic', version: logbackVer
+	implementation group: 'org.slf4j', name: 'jcl-over-slf4j', version: slf4jVer
+	implementation group: 'org.slf4j', name: 'jul-to-slf4j', version: slf4jVer
+
+	// Java Activation
+	implementation group: 'javax.activation', name: 'activation', version: '1.1.1'
+}
+
+run {
+	standardInput = System.in
+}
+
+/* convenience tasks for working with a project */
+
+tasks.register("createMissingSourceDirs") {
+	group = "Project";
+	description = "Create all of the missing source directories for this project.";
+	doFirst {
+		sourceSets.each { def sourceRoot ->
+			sourceRoot.allSource.srcDirTrees.each { def sourceDir ->
+				if(!sourceDir.dir.exists()) {
+					println "Creating ${sourceDir}";
+					mkdir sourceDir.dir;
+				}
+			}
+		}
+	}
+}
+
+tasks.register("deleteEmptySourceDirs") {
+	group = "Project";
+	description = "Delete empty source directories.";
+	doFirst {
+		sourceSets.each { def sourceRoot ->
+			sourceRoot.allSource.srcDirTrees.each { def sourceDir ->
+				if(sourceDir.dir.exists() && sourceDir.dir.isDirectory() && sourceDir.dir.list().length == 0) {
+					println "Removing empty ${sourceDir}";
+					sourceDir.dir.delete();
+				}
+			}
+		}
+	}
+}
+
+tasks.register("openProjectDir") {
+	group = "Project";
+	description = "Open the project directory in the system file manager.";
+	doFirst {
+		println("Opening: " + file(projectDir));
+		java.awt.Desktop.getDesktop().open(file(projectDir));
+	}
+}
+
+tasks.register("openBuildDir") {
+	group = "Project";
+	description = "Open the project build directory in the system file manager.";
+	doFirst {
+		println("Opening: " + file(buildDir));
+		java.awt.Desktop.getDesktop().open(file(buildDir));
+	}
+}
+
+tasks.register("createGitIgnore") {
+	group = "Project";
+	description = "Create the project's .gitignore file.";
+
+	def gitIgnored="""
+			  .gradle/
+			  .nb-gradle/
+			  .settings/
+			  nbproject/
+			  build/
+			  bin/
+			  dist/
+			  tmp/
+			  .classpath
+			  .project
+			  *.zip
+			  *.tgz
+			  *.tar.gz
+			  *.class
+			  *.jar
+			  .DS_Store
+			  !gradle-wrapper.jar
+			  """;
+
+	doLast {
+		def file = new File(projectDir, ".gitignore");
+		if ( !file.exists() ) {
+			println("Creating .gitignore");
+
+			gitIgnored.lines().each { f ->
+				if(!f.trim().isBlank()) {
+					file.append(f.trim()+"\n");
+				}
+			}
+
+		} else {
+			println(".gitignore already exists");
+		}
+	}
+}

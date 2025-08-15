@@ -1,0 +1,10 @@
+mutation {
+  deleteAccount(id: "01"){
+    id,
+    email,
+    username,
+    firstName,
+    lastName,
+    group
+  }
+}

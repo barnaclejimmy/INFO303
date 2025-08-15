@@ -1,0 +1,10 @@
+query {
+  allAccounts {
+    id,
+    email,
+    username,
+    firstName,
+    lastName,
+    group
+  }
+}

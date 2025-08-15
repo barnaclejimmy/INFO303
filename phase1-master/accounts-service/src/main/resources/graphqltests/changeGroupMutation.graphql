@@ -1,0 +1,10 @@
+mutation {
+  changeGroup(id: "01", group: "updated"){
+    id,
+    email,
+    username,
+    firstName,
+    lastName,
+    group
+  }
+}

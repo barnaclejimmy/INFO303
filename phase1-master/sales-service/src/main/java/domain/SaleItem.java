@@ -1,0 +1,49 @@
+package domain;
+
+public class SaleItem implements Comparable<SaleItem> {
+
+    private String productId;
+    private Double quantity;
+    private Double price;
+
+    public SaleItem(String productId, Double quantity, Double price) {
+        this.productId = productId;
+        this.quantity = quantity;
+        this.price = price;
+    }
+
+    public String getProductId() {
+        return productId;
+    }
+
+    public void setProductId(String productId) {
+        this.productId = productId;
+    }
+
+    public Double getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(Double quantity) {
+        this.quantity = quantity;
+    }
+
+    public Double getPrice() {
+        return price;
+    }
+
+    public void setPrice(Double price) {
+        this.price = price;
+    }
+
+    @Override
+	public String toString() {
+		return "SaleItem{productId" + productId + ",quantity=" + quantity + "price=" + price + '}';
+	}
+
+    @Override
+	public int compareTo(SaleItem other) {
+		return this.productId.compareTo(other.getProductId());
+	}
+
+}

@@ -1,0 +1,10 @@
+query {
+  account(id: "01") {
+    id,
+    email,
+    username,
+    firstName,
+    lastName,
+    group
+  }
+}

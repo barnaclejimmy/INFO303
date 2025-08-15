@@ -1,0 +1,16 @@
+##
+# Phase 1 solution.
+#
+# @author Mark George <mark.george@otago.ac.nz>
+##
+
+query {
+  accountById(id: "id") {
+    id
+    email
+    username
+    firstName
+    lastName
+    group
+  }
+}

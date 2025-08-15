@@ -1,0 +1,67 @@
+plugins {
+	id 'java';
+	id 'application';
+	id 'com.apollographql.apollo3' version '3.7.4';
+}
+
+def defaultMainClassName = "service.GraphQLServer";
+
+application {
+	mainClass = project.hasProperty("mainClass") ? project.getProperty("mainClass") : defaultMainClassName;
+}
+
+repositories {
+	mavenCentral();
+}
+
+dependencies {
+	implementation project (':common');
+
+	// jooby
+	def joobyVer =  '2.16.1'
+	implementation group: 'io.jooby', name: 'jooby', version: joobyVer;
+	implementation group: 'io.jooby', name: 'jooby-netty', version: joobyVer;
+	implementation group: 'io.jooby', name: 'jooby-gson', version: joobyVer;
+	implementation group: 'io.jooby', name: 'jooby-graphql', version: joobyVer;
+	implementation group: 'io.jooby', name: 'jooby-graphiql', version: joobyVer;
+
+	// logging
+	implementation group: 'org.slf4j', name: 'slf4j-api', version: '2.0.6';
+	implementation group: 'ch.qos.logback', name: 'logback-classic', version: '1.4.5';
+
+	// guava
+	implementation group: 'com.google.guava', name: 'guava', version: '31.1-jre';
+
+
+	def junitVer = '5.9.2';
+	testImplementation group: 'org.junit.jupiter', name: 'junit-jupiter-api', version: junitVer;
+	testRuntimeOnly group: 'org.junit.jupiter', name: 'junit-jupiter-engine', version: junitVer;
+	testImplementation group: 'org.hamcrest', name: 'hamcrest', version: '2.2';
+
+	// apollo client
+	def apolloVer = '3.7.4';
+	implementation group: 'com.apollographql.apollo3', name: 'apollo-runtime', version: apolloVer;
+	implementation group: 'com.apollographql.apollo3', name: 'apollo-rx3-support', version: apolloVer;
+}
+
+sourceSets {
+	graphql {
+		resources {
+			srcDirs = ['src/main/graphql'];
+		}
+		java{
+			srcDirs = [];
+		}
+	}
+}
+
+apollo {
+	packageName.set("graphql");
+}
+
+test {
+	useJUnitPlatform();
+
+	// only run tests if we explicitly run the 'tests' task
+	onlyIf { project.gradle.startParameter.taskNames.contains("test") };
+}

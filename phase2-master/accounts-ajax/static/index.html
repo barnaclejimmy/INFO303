@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Create an account</title>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<script src="js/external/vue.global.js"></script>
+		<script src="js/external/axios.js"></script>
+		<link rel="stylesheet" href="css/mvp.css">
+	</head>
+	<body>
+		<main>
+			<h1>Create an account</h1>
+			<form @submit.prevent="createAccount()">
+				 <label>Email:</label><input type="text" v-model="account.email">
+				 <label>Username:</label><input type="text" v-model="account.username">
+				 <label>First name:</label><input type="text" v-model="account.firstName">
+				 <label>Last name:</label><input type="text" v-model="account.lastName">
+				 <button>Create Account</button>
+			</form>
+		</main>
+		<script type="module" src="js/accounts.js"></script>
+	</body>
+</html>

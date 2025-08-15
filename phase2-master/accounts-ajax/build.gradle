@@ -1,0 +1,29 @@
+plugins {
+	id "application";
+}
+
+def defaultMainClassName = "server.AjaxWebServer";
+
+application {
+	mainClass = project.hasProperty("mainClass") ? project.getProperty("mainClass") : defaultMainClassName;
+}
+
+sourceSets {
+	"static" {
+		resources {
+			srcDirs = ["static"];
+		}
+		java{
+			srcDirs = [];
+		}
+	}
+}
+
+dependencies {
+	implementation project (":common");
+
+	implementation group: "io.jooby", name: "jooby-netty", version: "2.16.1";
+	implementation group: "org.slf4j", name: "slf4j-api", version: "2.0.7";
+	implementation group: "ch.qos.logback", name: "logback-classic", version: "1.4.6";
+}
+

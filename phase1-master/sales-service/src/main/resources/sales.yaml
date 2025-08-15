@@ -1,0 +1,219 @@
+openapi: 3.0.0
+x-stoplight:
+  id: 6nsl4p4jxjya2
+info:
+  title: sales
+  version: '1.0'
+  contact: {}
+servers:
+  - url: 'http://localhost:8081'
+    description: ''
+paths:
+  /sales:
+    get:
+      summary: Your GET endpoint
+      tags:
+        - Sales
+      operationId: get-sales
+      description: ''
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Sale'
+    post:
+      summary: ''
+      operationId: post-sales
+      responses:
+        '201':
+          description: Created
+        '422':
+          description: Unprocessable Entity (WebDAV)
+      tags:
+        - Sales
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Sale'
+      parameters: []
+    parameters: []
+  '/sales/{id}':
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+    get:
+      summary: Your GET endpoint
+      tags: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sale'
+        '404':
+          description: Not Found
+      operationId: get-sales-id
+    delete:
+      summary: ''
+      operationId: delete-sales-id
+      responses:
+        '204':
+          description: No Content
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sale'
+        '404':
+          description: Not Found
+  '/sales/customer/{id}':
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+    get:
+      summary: Your GET endpoint
+      tags: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Sale'
+        '404':
+          description: Not Found
+      operationId: get-sales-customer-id
+  '/sales/customer/{id}/summary':
+    parameters:
+      - schema:
+          type: string
+        name: id
+        in: path
+        required: true
+    get:
+      summary: Your GET endpoint
+      tags: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Summary'
+        '404':
+          description: Not Found
+      operationId: get-sales-customer-id-summary
+components:
+  schemas:
+    Sale:
+      title: Sale
+      x-stoplight:
+        id: n6ef1cuek2z2p
+      type: object
+      properties:
+        id:
+          type: string
+        saleDate:
+          type: string
+        customer:
+          $ref: '#/components/schemas/Customer'
+        totals:
+          $ref: '#/components/schemas/Totals'
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/SaleItem'
+      required:
+        - id
+        - saleDate
+        - customer
+        - totals
+        - items
+    Customer:
+      title: Customer
+      x-stoplight:
+        id: spmgrkulsb68d
+      type: object
+      properties:
+        id:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        customerCode:
+          type: string
+        email:
+          type: string
+        group:
+          type: string
+      required:
+        - id
+        - firstName
+        - lastName
+        - customerCode
+        - email
+        - group
+    Totals:
+      title: Totals
+      x-stoplight:
+        id: 3ee8bqazach4x
+      type: object
+      properties:
+        totalPrice:
+          type: number
+        totalTax:
+          type: number
+        totalPayment:
+          type: number
+      required:
+        - totalPrice
+        - totalTax
+        - totalPayment
+    SaleItem:
+      title: SaleItem
+      x-stoplight:
+        id: mkicdfruy8vjk
+      type: object
+      properties:
+        productId:
+          type: string
+        quantity:
+          type: number
+        price:
+          type: number
+      required:
+        - productId
+    Summary:
+      title: Summary
+      x-stoplight:
+        id: 0vqj5qdcopu40
+      type: object
+      properties:
+        numberOfSales:
+          type: number
+        totalPayment:
+          type: number
+        group:
+          type: string
+      required:
+        - numberOfSales
+        - totalPayment
+        - group
+  securitySchemes: {}
+x-internal: false
+tags:
+  - name: Sales

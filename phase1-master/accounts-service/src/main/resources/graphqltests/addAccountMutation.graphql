@@ -1,0 +1,19 @@
+mutation {
+  addAccount(
+    account: {
+      id: "01",
+      email: "test@test.co.nz",
+      username: "test",
+      firstName: "John",
+      lastName: "Doe",
+      group: "testers"
+    }
+  ){
+    id,
+    email,
+    username,
+    firstName,
+    lastName,
+    group
+  }
+}

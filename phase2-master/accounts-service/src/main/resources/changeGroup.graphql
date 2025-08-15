@@ -1,0 +1,16 @@
+##
+# Phase 1 solution.
+#
+# @author Mark George <mark.george@otago.ac.nz>
+##
+
+mutation {
+  changeGroup(id: "id", newGroup: "new") {
+    id
+    email
+    username
+    firstName
+    lastName
+    group
+  }
+}
